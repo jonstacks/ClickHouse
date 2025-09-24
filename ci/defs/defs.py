@@ -426,6 +426,13 @@ class ArtifactConfigs:
             ArtifactNames.CH_LOONGARCH64,
         ]
     )
+    clickhouse_binaries_stripped = Artifact.Config(
+        name="...",
+        type=Artifact.Type.S3,
+        path=f"{TEMP_DIR}/build/programs/self-extracting/clickhouse-stripped",
+    ).parametrize(
+        names=[f"{obj.name}_STRIPPED for obj in clickhouse_binaries],
+    )
     clickhouse_debians = Artifact.Config(
         name="*",
         type=Artifact.Type.S3,
